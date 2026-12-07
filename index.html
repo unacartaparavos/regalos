@@ -424,17 +424,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    #yt-hidden {
-      position: fixed;
-      bottom: 0;
-      right: 0;
-      width: 10px;
-      height: 10px;
-      opacity: 0.01;
-      pointer-events: none;
-      z-index: -1;
-    }
   </style>
 </head>
 <body>
@@ -442,11 +431,7 @@
   <canvas id="snow-canvas"></canvas>
   <button id="music-pill" class="music-pill" onclick="toggleMusic()">🔇 Tocar para música</button>
 
-  <audio id="local-audio" loop preload="auto">
-    <source src="musica.mp3" type="audio/mpeg">
-  </audio>
-
-  <div id="yt-hidden"><div id="youtube-player"></div></div>
+  <audio id="local-audio" src="musica.mp3" loop preload="auto"></audio>
 
   <div class="container">
 
@@ -609,7 +594,6 @@
 
   <script>
     const NAVIDAD_CONFIG = {
-      youtubeVideoId: "9T448P544oA",
       carta: `<strong>¡Mentira! 😂</strong><br><br>
               Lo que ganaste es porque cada vez demostrás ser más independiente, te estás convirtiendo en una buena persona y anduviste muy bien en la escuela.<br><br>
               <strong>¡Muchas gracias Alejito! Te queremos mucho. ❤️🎄</strong>`,
@@ -636,80 +620,32 @@
       polaroidContainer.appendChild(div);
     });
 
-    let player;
-    let isPlaying = false;
-    let useLocalAudio = false;
     const localAudio = document.getElementById("local-audio");
-
-    localAudio.addEventListener("canplaythrough", () => {
-      useLocalAudio = true;
-    });
-
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(tag);
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('youtube-player', {
-        height: '10',
-        width: '10',
-        videoId: NAVIDAD_CONFIG.youtubeVideoId,
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          playsinline: 1,
-          loop: 1,
-          playlist: NAVIDAD_CONFIG.youtubeVideoId
-        }
-      });
-    }
+    let isPlaying = false;
 
     function ensureMusicPlaying() {
       const pill = document.getElementById("music-pill");
       if (isPlaying) return;
 
-      if (useLocalAudio) {
-        localAudio.volume = 0.85;
-        localAudio.play().then(() => {
-          isPlaying = true;
-          pill.textContent = "🔊 Villancico ON";
-        }).catch(() => {});
-      } else if (player && typeof player.playVideo === "function") {
-        player.unMute();
-        player.setVolume(85);
-        player.playVideo();
+      localAudio.volume = 0.9;
+      localAudio.play().then(() => {
         isPlaying = true;
         pill.textContent = "🔊 Villancico ON";
-      }
+      }).catch(() => {});
     }
 
     function toggleMusic() {
       const pill = document.getElementById("music-pill");
-      if (useLocalAudio) {
-        if (isPlaying) {
-          localAudio.pause();
-          isPlaying = false;
-          pill.textContent = "🔇 Villancico OFF";
-        } else {
-          localAudio.play();
+      if (isPlaying) {
+        localAudio.pause();
+        isPlaying = false;
+        pill.textContent = "🔇 Villancico OFF";
+      } else {
+        localAudio.volume = 0.9;
+        localAudio.play().then(() => {
           isPlaying = true;
           pill.textContent = "🔊 Villancico ON";
-        }
-        return;
-      }
-
-      if (player && typeof player.playVideo === "function") {
-        if (isPlaying) {
-          player.pauseVideo();
-          isPlaying = false;
-          pill.textContent = "🔇 Villancico OFF";
-        } else {
-          player.unMute();
-          player.setVolume(85);
-          player.playVideo();
-          isPlaying = true;
-          pill.textContent = "🔊 Villancico ON";
-        }
+        }).catch(() => {});
       }
     }
 
