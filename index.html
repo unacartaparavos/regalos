@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Misión Navidad: Acceso Clasificado</title>
-  <!-- Tipografías Gamer & Modernas -->
+  <title>¡Feliz Navidad Alejito!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- Librería gratuita de Confeti -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
-      --bg-dark: #060913;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --neon-blue: #00d2ff;
-      --neon-gold: #fbbf24;
-      --neon-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --red-dark: #450a0a;
+      --red-main: #991b1b;
+      --red-bright: #dc2626;
+      --gold: #fbbf24;
+      --gold-light: #fef08a;
+      --green-xmas: #15803d;
+      --cream: #fffbeb;
     }
 
     * {
@@ -30,11 +28,8 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 40%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, var(--red-bright) 0%, var(--red-main) 45%, var(--red-dark) 100%);
+      color: var(--cream);
       font-family: 'Poppins', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
@@ -44,32 +39,27 @@
       padding: 16px;
     }
 
-    /* Nieve / Partículas de fondo */
     #snow-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
 
     .container {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 210, 255, 0.3);
-      border-radius: 24px;
-      padding: 28px 22px;
-      box-shadow: 0 0 35px rgba(0, 210, 255, 0.15);
-      backdrop-filter: blur(12px);
+      max-width: 430px;
+      background: rgba(69, 10, 10, 0.78);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(251, 191, 36, 0.2);
+      backdrop-filter: blur(10px);
       text-align: center;
     }
 
-    /* Control de etapas */
     .stage {
       display: none;
       animation: fadeIn 0.6s ease forwards;
@@ -84,198 +74,267 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Tipografía Gamer */
-    .gamer-title {
-      font-family: 'Orbitron', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+    .title-festive {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
     }
 
-    .badge {
+    /* ================= ETAPA 1: CAJA PALPITANTE (3 TOQUES) ================= */
+    .gift-stage-wrapper {
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gift-box {
+      font-size: 6.5rem;
+      cursor: pointer;
+      user-select: none;
       display: inline-block;
-      background: rgba(0, 210, 255, 0.15);
-      color: var(--neon-blue);
-      border: 1px solid var(--neon-blue);
-      padding: 4px 12px;
+      opacity: 0;
+      transform: scale(0.3);
+      animation: slowAppear 1.8s ease forwards, heartbeat 1.4s ease-in-out 1.8s infinite;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+      transition: transform 0.25s ease;
+    }
+
+    @keyframes slowAppear {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13) rotate(2deg); }
+    }
+
+    .gift-tap-1 {
+      animation: shakeBox 0.4s ease !important;
+      transform: scale(1.18) rotate(-6deg) !important;
+    }
+
+    .gift-tap-2 {
+      animation: shakeBox 0.4s ease !important;
+      transform: scale(1.32) rotate(6deg) !important;
+    }
+
+    .gift-open-burst {
+      transform: scale(1.6) !important;
+      opacity: 0 !important;
+      transition: all 0.6s ease !important;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg) scale(1.2); }
+      25% { transform: rotate(-12deg) scale(1.25); }
+      75% { transform: rotate(12deg) scale(1.25); }
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 16px;
       border-radius: 50px;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 16px;
-      letter-spacing: 1px;
     }
 
-    /* PASO 1: BLOQUEO */
-    .lock-icon {
-      font-size: 4rem;
-      margin: 15px 0;
-      display: inline-block;
-      animation: pulse 1.8s infinite;
+    .growing-msg {
+      display: none;
+      animation: growText 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5)); }
-      50% { transform: scale(1.1); filter: drop-shadow(0 0 22px rgba(0, 210, 255, 0.9)); }
+    @keyframes growText {
+      0% { opacity: 0; transform: scale(0.3); }
+      60% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
-    .progress-bar-container {
+    /* ================= ETAPA 2: CANDADO MANTENIDO + MEDIAS ================= */
+    .lock-btn-area {
+      margin: 20px 0;
+    }
+
+    .lock-circle {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px auto;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3.4rem;
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.5);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .lock-circle:active {
+      transform: scale(0.94);
+    }
+
+    .progress-bar {
       width: 100%;
       height: 12px;
-      background: #1e293b;
+      background: rgba(0, 0, 0, 0.4);
       border-radius: 10px;
       overflow: hidden;
-      margin: 20px 0;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--neon-blue), var(--neon-gold));
-      transition: width 0.1s linear;
+      background: linear-gradient(90deg, #16a34a, #fbbf24);
     }
 
-    /* Botones */
-    .btn-primary {
+    .socks-reveal {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 15px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    /* ================= BOTONES ================= */
+    .btn {
       width: 100%;
-      padding: 15px 20px;
+      padding: 14px 18px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #0072ff, #00d2ff);
-      color: #fff;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 16px;
+      transition: transform 0.15s;
       user-select: none;
     }
 
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
+    .btn:active { transform: scale(0.96); }
 
     .btn-gold {
-      background: linear-gradient(135deg, #d97706, #fbbf24);
-      color: #0f172a;
-      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4);
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #450a0a;
+      box-shadow: 0 5px 18px rgba(251, 191, 36, 0.4);
     }
 
-    /* PASO 2: BROMA MEDIAS */
-    .scan-box {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .btn-green {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #991b1b, #ef4444);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* ================= ETAPA 3: CARTA + 3 POLAROIDS ================= */
+    .letter-card {
+      background: #fffbeb;
+      color: #450a0a;
+      padding: 20px 18px;
       border-radius: 16px;
-      padding: 16px;
-      margin: 18px 0;
       text-align: left;
-      font-size: 0.9rem;
+      line-height: 1.65;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+      border-top: 6px solid var(--green-xmas);
+      margin-bottom: 18px;
     }
 
-    .scan-row {
+    .polaroid-grid {
       display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(255,255,255,0.1);
+      flex-direction: column;
+      gap: 16px;
+      margin: 16px 0;
     }
 
-    .scan-row:last-child { border-bottom: none; }
-
-    .prank-reveal {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--neon-red);
-      border-radius: 16px;
-      padding: 18px;
-      margin: 18px 0;
-    }
-
-    .socks-emoji {
-      font-size: 3.5rem;
-      display: block;
-      margin: 10px 0;
-      animation: wiggle 1s infinite;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
-    }
-
-    /* PASO 3: GALERÍA POLAROID */
-    .polaroid-card {
+    .polaroid {
       background: #ffffff;
       color: #1e293b;
-      padding: 12px 12px 22px 12px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      margin: 18px auto;
-      transform: rotate(-1.5deg);
-      transition: transform 0.3s ease;
+      padding: 10px 10px 18px 10px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
-    .polaroid-card img {
+    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
+
+    .polaroid img {
       width: 100%;
-      height: 240px;
+      height: 220px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 4px;
       display: block;
     }
 
-    .polaroid-caption {
-      margin-top: 14px;
-      font-size: 0.95rem;
+    .polaroid p {
+      margin-top: 10px;
       font-weight: 600;
-      color: #334155;
+      font-size: 0.9rem;
+      color: #7f1d1d;
     }
 
-    .gallery-controls {
+    /* ================= ETAPA 4: SUSPENSO Y HERMANO ================= */
+    .suspense-box {
+      padding: 35px 10px;
+    }
+
+    .brother-card {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    /* ================= ETAPA 5: SÍ / NO EXPLOSIVO Y RASPADITA ================= */
+    .choice-buttons {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .btn-small {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 8px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
+    @keyframes explodeBtn {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.45) rotate(12deg); background: #fbbf24; }
+      100% { transform: scale(0) rotate(-25deg); opacity: 0; }
     }
 
-    /* PASO 4: DEDICATORIA */
-    .letter-box {
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 4px solid var(--neon-gold);
-      padding: 20px;
-      border-radius: 12px;
-      text-align: left;
-      line-height: 1.7;
-      font-size: 0.95rem;
-      margin: 20px 0;
-      color: #e2e8f0;
+    .btn-exploded {
+      animation: explodeBtn 0.45s ease forwards;
+      pointer-events: none;
     }
 
-    /* PASO 5: RASPADITA FINAL */
+    .scratch-section {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
     .scratch-wrapper {
       position: relative;
       width: 100%;
-      height: 220px;
-      margin: 20px auto;
+      height: 210px;
+      margin: 14px auto;
       border-radius: 18px;
       overflow: hidden;
-      border: 2px solid var(--neon-gold);
-      box-shadow: 0 0 25px rgba(251, 191, 36, 0.35);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.45);
       user-select: none;
     }
 
     .prize-underneath {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, #1e3a8a 0%, #090d16 100%);
+      background: radial-gradient(circle, #14532d 0%, #052e16 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -284,52 +343,31 @@
       z-index: 1;
     }
 
-    .prize-underneath img {
-      max-height: 105px;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 12px rgba(0, 210, 255, 0.8));
-    }
-
     #scratch-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 2;
-      cursor: grab;
       touch-action: none;
     }
 
-    .clue-box {
-      display: none;
-      margin-top: 18px;
-      padding: 15px;
-      background: rgba(251, 191, 36, 0.15);
-      border: 1px dashed var(--neon-gold);
-      border-radius: 14px;
-      animation: fadeIn 0.8s ease forwards;
-    }
-
-    /* Botón flotante de música */
-    .music-toggle {
+    .music-pill {
       position: fixed;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--neon-blue);
-      color: var(--neon-blue);
-      padding: 8px 12px;
+      background: rgba(69, 10, 10, 0.9);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 12px;
       border-radius: 50px;
       font-size: 0.75rem;
       display: none;
-      align-items: center;
-      gap: 6px;
       cursor: pointer;
     }
 
-    /* Contenedor oculto para YouTube */
-    #yt-player-container {
+    #yt-hidden {
       position: fixed;
       width: 1px;
       height: 1px;
@@ -340,134 +378,140 @@
 </head>
 <body>
 
-  <!-- Fondo de nieve dorada/azul -->
   <canvas id="snow-canvas"></canvas>
-
-  <!-- Botón de audio -->
-  <button id="music-btn" class="music-toggle" onclick="toggleMusic()">🔊 Música ON</button>
-
-  <!-- Reproductor invisible de YouTube -->
-  <div id="yt-player-container">
-    <div id="youtube-player"></div>
-  </div>
+  <button id="music-pill" class="music-pill" onclick="toggleMusic()">🔊 Villancico ON</button>
+  <div id="yt-hidden"><div id="youtube-player"></div></div>
 
   <div class="container">
 
-    <!-- ================= ETAPA 1: PANTALLA DE BLOQUEO ================= -->
+    <!-- ================= ETAPA 1: REGALO QUE LATE Y SE ABRE EN 3 TOQUES ================= -->
     <div id="stage-1" class="stage active">
-      <span class="badge">⚠️ ARCHIVO CLASIFICADO 2026</span>
-      <h1 class="gamer-title" style="font-size: 1.4rem; margin-bottom: 10px;">
-        MISIÓN NAVIDAD:<br><span id="client-name-lock" style="color: var(--neon-blue);">MATEO</span>
-      </h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Subí el volumen de tu celular. Mantené presionado el botón para hackear tu regalo.
-      </p>
-
-      <div class="lock-icon" id="lock-emoji">🔒</div>
-
-      <div class="progress-bar-container">
-        <div class="progress-fill" id="unlock-progress"></div>
+      <div class="gift-stage-wrapper" id="box-area">
+        <p style="font-size: 0.9rem; color: var(--gold-light); margin-bottom: 14px;">
+          🎄 ¡Llegó algo especial para vos! 🎄
+        </p>
+        <div class="gift-box" id="gift-box" onclick="tapGift()">🎁</div>
+        <span class="tap-hint" id="tap-counter-text">Tocá el regalo para abrirlo (0 / 3)</span>
       </div>
 
-      <button class="btn-primary" id="hold-btn">
-        MANTENÉ PRESIONADO PARA ABRIR
-      </button>
+      <div class="growing-msg" id="growing-welcome">
+        <h1 class="title-festive" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+          ¡FELIZ NAVIDAD HIJO! 🎅✨
+        </h1>
+        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 20px;">
+          Tu regalo es...
+        </p>
+        <button class="btn btn-gold" onclick="goToStage(2)">
+          DESCUBRIR QUÉ ES 👀
+        </button>
+      </div>
     </div>
 
-    <!-- ================= ETAPA 2: BROMA DE LAS MEDIAS ================= -->
+    <!-- ================= ETAPA 2: CANDADO + BROMA DE LAS MEDIAS ================= -->
     <div id="stage-2" class="stage">
-      <span class="badge" style="color: var(--neon-gold); border-color: var(--neon-gold);">ESCÁNER COMPLETADO</span>
-      <h2 class="gamer-title" style="font-size: 1.2rem;">INFORME DE PAPÁ NOEL</h2>
+      <h2 class="title-festive" style="font-size: 1.35rem; color: var(--gold); margin-bottom: 8px;">
+        🔒 REGALO PROTEGIDO
+      </h2>
+      <p style="font-size: 0.9rem; color: var(--gold-light);">
+        Mantené presionado el candado hasta que se abra por completo:
+      </p>
 
-      <div class="scan-box">
-        <div class="scan-row">
-          <span>Nivel de buena onda:</span>
-          <strong style="color: #4ade80;">100%</strong>
-        </div>
-        <div class="scan-row">
-          <span>Horas jugando este año:</span>
-          <strong style="color: var(--neon-gold);">CLASIFICADO 🔒</strong>
-        </div>
-        <div class="scan-row">
-          <span>Diagnóstico final:</span>
-          <strong style="color: var(--neon-blue);">APROBADO</strong>
+      <div class="lock-btn-area" id="lock-area">
+        <div class="lock-circle" id="lock-circle">🔒</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="lock-progress"></div>
         </div>
       </div>
 
-      <div class="prank-reveal">
-        <p style="font-size: 0.85rem; color: #fca5a5; font-weight: 600;">PREMIO ASIGNADO:</p>
-        <span class="socks-emoji">🧦</span>
-        <h3 style="font-size: 1.15rem; margin-bottom: 6px;">¡UN PAR DE MEDIAS NUEVAS!</h3>
-        <p style="font-size: 0.8rem; color: var(--text-muted);">
-          Ideales para no pasar frío en invierno. ¡Feliz Navidad!
+      <div class="socks-reveal" id="socks-reveal">
+        <div style="font-size: 4rem; margin-bottom: 8px;">🧦</div>
+        <h3 class="title-festive" style="font-size: 1.4rem; color: var(--gold);">
+          ¡UN PAR DE MEDIAS!
+        </h3>
+        <p style="font-size: 0.9rem; margin-top: 6px;">
+          ¡Para que no tengas frío en los pies este invierno! 😂
         </p>
+        <button class="btn btn-green" onclick="goToStage(3)">
+          ¿QUÉ?! SOLICITAR REVISIÓN 🚨
+        </button>
       </div>
-
-      <button class="btn-primary" onclick="goToStage(3)">
-        ¿QUÉ?! RECLAMAR REVISIÓN 🚨
-      </button>
     </div>
 
-    <!-- ================= ETAPA 3: GALERÍA POLAROID ================= -->
+    <!-- ================= ETAPA 3: CARTA + 3 FOTOS POLAROID ================= -->
     <div id="stage-3" class="stage">
-      <span class="badge">🔄 ERROR CORREGIDO</span>
-      <h2 class="gamer-title" style="font-size: 1.15rem;">TU RESUMEN DEL 2026</h2>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-        Antes de ver tu premio real, mirá por qué te lo ganaste:
-      </p>
+      <h2 class="title-festive" style="font-size: 1.4rem; color: var(--gold); margin-bottom: 14px;">
+        💌 REVISIÓN APROBADA
+      </h2>
 
-      <div class="polaroid-card">
-        <img id="gallery-img" src="" alt="Recuerdo" />
-        <p class="polaroid-caption" id="gallery-caption"></p>
-      </div>
+      <div class="letter-card" id="letter-content"></div>
 
-      <div class="gallery-controls">
-        <button class="btn-small" onclick="prevPhoto()">⬅️ Anterior</button>
-        <span id="photo-counter" style="font-size: 0.85rem; color: var(--text-muted);">1 / 3</span>
-        <button class="btn-small" onclick="nextPhoto()">Siguiente ➡️</button>
-      </div>
+      <div class="polaroid-grid" id="polaroid-container"></div>
 
-      <button class="btn-primary btn-gold" onclick="goToStage(4)">
-        LEER MENSAJE SECRETO ✉️
+      <button class="btn btn-gold" onclick="goToStage(4)">
+        SEGUIR LEYENDO... ⬇️
       </button>
     </div>
 
-    <!-- ================= ETAPA 4: CARTA DEDICATORIA ================= -->
+    <!-- ================= ETAPA 4: SUSPENSO ("PERO...") Y EL HERMANO ================= -->
     <div id="stage-4" class="stage">
-      <span class="badge">💌 MENSAJE DE LOS JEFES FINALES</span>
-      <h2 class="gamer-title" style="font-size: 1.2rem;">PARA VOS, <span id="client-name-letter" style="color: var(--neon-gold);">MATEO</span></h2>
-
-      <div class="letter-box" id="dedication-text">
-        <!-- Se rellena desde la configuración -->
+      <div class="suspense-box" id="suspense-view">
+        <h2 class="title-festive" style="font-size: 2.2rem; color: var(--gold); margin-bottom: 14px;">
+          PERO... 🤨
+        </h2>
+        <p style="font-size: 0.95rem; color: var(--gold-light);">
+          Deslizá la pantalla hacia arriba (o tocá abajo) para ver la condición:
+        </p>
+        <button class="btn btn-gold" style="margin-top: 24px;" onclick="revealBrother()">
+          👆 DESLIZAR / VER QUÉ PASA
+        </button>
       </div>
 
-      <button class="btn-primary btn-gold" onclick="goToStage(5)">
-        DESBLOQUEAR RECOMPENSA FINAL 🎮
-      </button>
+      <div class="brother-card" id="brother-view">
+        <h2 class="title-festive" style="font-size: 1.5rem; color: var(--gold); margin-bottom: 12px;">
+          ¡NO MOLESTES A TU HERMANO! 😂
+        </h2>
+        <div class="polaroid" style="transform: rotate(0deg); margin-bottom: 16px;">
+          <img id="brother-img" src="" alt="Hermanos" />
+          <p id="brother-caption"></p>
+        </div>
+        <button class="btn btn-green" onclick="goToStage(5)">
+          CONTINUAR A LA ÚLTIMA MISIÓN ➡️
+        </button>
+      </div>
     </div>
 
-    <!-- ================= ETAPA 5: RASPADITA Y SORPRESA ================= -->
+    <!-- ================= ETAPA 5: ¿ACEPTÁS LA ÚLTIMA MISIÓN? + RASPADITA ================= -->
     <div id="stage-5" class="stage">
-      <span class="badge" style="color: var(--neon-gold); border-color: var(--neon-gold);">🏆 NIVEL DESBLOQUEADO</span>
-      <h2 class="gamer-title" style="font-size: 1.2rem;">RASPÁ LA TARJETA DORADA</h2>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-        Pasá el dedo por la pantalla para descubrir tu regalo:
-      </p>
+      <div id="mission-question">
+        <span style="font-size: 3rem;">🎯</span>
+        <h2 class="title-festive" style="font-size: 1.5rem; color: var(--gold); margin: 10px 0;">
+          ¿ACEPTÁS LA ÚLTIMA MISIÓN?
+        </h2>
+        <p style="font-size: 0.9rem; color: var(--gold-light);" id="no-feedback">
+          Elegí con cuidado tu respuesta:
+        </p>
 
-      <div class="scratch-wrapper">
-        <div class="prize-underneath">
-          <img id="prize-img" src="" alt="Regalo Sorpresa" />
-          <h3 class="gamer-title" id="prize-title" style="color: var(--neon-gold); font-size: 1.1rem;"></h3>
-          <p style="font-size: 0.8rem; color: #fff; margin-top: 4px;">¡FELIZ NAVIDAD CAMPEÓN!</p>
+        <div class="choice-buttons">
+          <button class="btn btn-green" onclick="acceptMission()">¡SÍ, ACEPTO! 🚀</button>
+          <button class="btn btn-red" id="btn-no" onclick="explodeNoButton()">NO 😅</button>
         </div>
-        <canvas id="scratch-canvas"></canvas>
       </div>
 
-      <div class="clue-box" id="final-clue">
-        <p style="font-size: 0.8rem; color: var(--neon-gold); font-weight: 700; text-transform: uppercase;">
-          📍 Pista de aterrizaje:
+      <div class="scratch-section" id="scratch-section">
+        <h2 class="title-festive" style="font-size: 1.35rem; color: var(--gold);">
+          ✨ RASPÁ LA TARJETA DORADA ✨
+        </h2>
+        <p style="font-size: 0.85rem; margin-top: 4px;">
+          Raspá y sabrás dónde está tu regalo:
         </p>
-        <p id="clue-text" style="font-size: 0.95rem; margin-top: 4px; font-weight: 600;"></p>
+
+        <div class="scratch-wrapper">
+          <div class="prize-underneath">
+            <span style="font-size: 2.5rem; margin-bottom: 6px;">🎁📍</span>
+            <h3 class="title-festive" id="final-prize-location" style="color: var(--gold); font-size: 1.15rem;"></h3>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
       </div>
     </div>
 
@@ -475,59 +519,55 @@
 
   <script>
     /* =====================================================================
-       ⚙️ ZONA DE PERSONALIZACIÓN (EDITAR SOLO ESTO PARA CADA CLIENTE)
+       ⚙️ CONFIGURACIÓN DEL REGALO (FOTOS .JPEG YA VINCULADAS)
     ===================================================================== */
-    const REGALO_CONFIG = {
-      nombreHijo: "MATEO",
-      
-      // ID del video de YouTube para la música de fondo (ej: música épica/gamer/navideña)
-      // Para sacarlo: en youtube.com/watch?v=ESTE_ES_EL_ID
-      youtubeVideoId: "5qap5aO4i9A", 
+    const NAVIDAD_CONFIG = {
+      youtubeVideoId: "0S_O9_K3a6o",
 
-      // Fotos de la galería (pueden ser rutas locales como "fotos/1.jpg" o links)
-      fotos: [
+      carta: `<strong>¡Mentira! 😂</strong><br><br>
+              Lo que ganaste es porque cada vez demostrás ser más independiente, te estás convirtiendo en una buena persona y anduviste muy bien en la escuela.<br><br>
+              <strong>¡Muchas gracias Alejito! Te queremos mucho. ❤️🎄</strong>`,
+
+      fotosPolaroid: [
         {
-          url: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
-          texto: "Por todas las partidas ganadas y tu alegría de todos los días 🎮"
+          url: "foto1.jpeg",
+          texto: "Por tu esfuerzo y todo lo que lograste este año ⭐"
         },
         {
-          url: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80",
-          texto: "Por todo lo que creciste y te esforzaste este 2026 ⭐"
+          url: "foto2.jpeg",
+          texto: "Por la gran persona en la que te estás convirtiendo ❤️"
         },
         {
-          url: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
-          texto: "Porque nos llenás de orgullo. ¡Te amamos con todo el corazón! ❤️"
+          url: "foto3.jpeg",
+          texto: "¡Estamos súper orgullosos de vos, Alejito! 🎄"
         }
       ],
 
-      // Carta de los papás
-      carta: `Querido Mateo:<br><br>
-              Este año nos demostraste lo gran persona que sos. Queríamos que esta Navidad sea realmente inolvidable para vos, por eso preparamos esta última misión.<br><br>
-              Preparate para subir de nivel...<br><br>
-              <strong>Con todo nuestro amor, Mamá y Papá.</strong>`,
+      fotoHermanos: "hermanos.jpeg",
+      textoHermanos: "¡Trato hecho! Paz navideña con tu hermano 🤝😂",
 
-      // Premio final debajo de la raspadita
-      premioTitulo: "¡UNA PLAYSTATION 5!",
-      premioImagen: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=500&q=80",
-      
-      // Pista de dónde está escondida en la casa
-      pistaEscondite: "Andá ya mismo a revisar adentro del placard de nuestra pieza 👀🎁"
+      ubicacionRegalo: "¡TU REGALO ESTÁ ESCONDIDO ADENTRO DEL PLACARD DE NUESTRA PIEZA! 🏃‍♂️🎁"
     };
 
     /* =====================================================================
-       🚀 LÓGICA DEL SISTEMA (NO HACE FALTA TOCAR NADA DE ACÁ PARA ABAJO)
+       🚀 LÓGICA INTERACTIVA
     ===================================================================== */
+    document.getElementById("letter-content").innerHTML = NAVIDAD_CONFIG.carta;
+    document.getElementById("brother-img").src = NAVIDAD_CONFIG.fotoHermanos;
+    document.getElementById("brother-caption").textContent = NAVIDAD_CONFIG.textoHermanos;
+    document.getElementById("final-prize-location").textContent = NAVIDAD_CONFIG.ubicacionRegalo;
 
-    // Cargar datos en pantalla
-    document.getElementById("client-name-lock").textContent = REGALO_CONFIG.nombreHijo;
-    document.getElementById("client-name-letter").textContent = REGALO_CONFIG.nombreHijo;
-    document.getElementById("dedication-text").innerHTML = REGALO_CONFIG.carta;
-    document.getElementById("prize-title").textContent = REGALO_CONFIG.premioTitulo;
-    document.getElementById("prize-img").src = REGALO_CONFIG.premioImagen;
-    document.getElementById("clue-text").textContent = REGALO_CONFIG.pistaEscondite;
+    const polaroidContainer = document.getElementById("polaroid-container");
+    NAVIDAD_CONFIG.fotosPolaroid.forEach(foto => {
+      const div = document.createElement("div");
+      div.className = "polaroid";
+      div.innerHTML = `<img src="${foto.url}" alt="Recuerdo"><p>${foto.texto}</p>`;
+      polaroidContainer.appendChild(div);
+    });
 
-    // --- 1. MÚSICA DE YOUTUBE INVISIBLE ---
+    // --- MÚSICA YOUTUBE ---
     let player;
+    let musicStarted = false;
     let isPlaying = false;
 
     const tag = document.createElement('script');
@@ -538,109 +578,185 @@
       player = new YT.Player('youtube-player', {
         height: '1',
         width: '1',
-        videoId: REGALO_CONFIG.youtubeVideoId,
+        videoId: NAVIDAD_CONFIG.youtubeVideoId,
         playerVars: {
-          'autoplay': 0,
-          'controls': 0,
-          'loop': 1,
-          'playlist': REGALO_CONFIG.youtubeVideoId
+          autoplay: 1,
+          controls: 0,
+          loop: 1,
+          playlist: NAVIDAD_CONFIG.youtubeVideoId
+        },
+        events: {
+          onReady: (e) => {
+            e.target.setVolume(75);
+            e.target.playVideo();
+          }
         }
       });
     }
 
-    function startMusic() {
-      if (player && typeof player.playVideo === 'function' && !isPlaying) {
-        player.setVolume(60);
+    function ensureMusicPlaying() {
+      if (player && typeof player.playVideo === "function" && !musicStarted) {
+        player.setVolume(75);
         player.playVideo();
+        musicStarted = true;
         isPlaying = true;
-        const btn = document.getElementById("music-btn");
-        btn.style.display = "flex";
+        document.getElementById("music-pill").style.display = "block";
       }
     }
 
     function toggleMusic() {
-      const btn = document.getElementById("music-btn");
+      const pill = document.getElementById("music-pill");
       if (isPlaying) {
         player.pauseVideo();
         isPlaying = false;
-        btn.textContent = "🔇 Música OFF";
+        pill.textContent = "🔇 Villancico OFF";
       } else {
         player.playVideo();
         isPlaying = true;
-        btn.textContent = "🔊 Música ON";
+        pill.textContent = "🔊 Villancico ON";
       }
     }
 
-    // --- 2. BOTÓN MANTENER PRESIONADO (ETAPA 1) ---
-    const holdBtn = document.getElementById("hold-btn");
-    const progressFill = document.getElementById("unlock-progress");
-    const lockEmoji = document.getElementById("lock-emoji");
-    let holdInterval;
-    let progress = 0;
-
-    function startHold(e) {
-      e.preventDefault();
-      startMusic(); // Desbloquea el audio en el primer toque
-      holdBtn.textContent = "DECIFRANDO CÓDIGO...";
-      holdInterval = setInterval(() => {
-        progress += 4;
-        progressFill.style.width = progress + "%";
-        if (progress >= 100) {
-          clearInterval(holdInterval);
-          lockEmoji.textContent = "🔓";
-          if (navigator.vibrate) navigator.vibrate([100, 50, 200]);
-          setTimeout(() => goToStage(2), 400);
-        }
-      }, 50);
+    function fireChristmasConfetti(amount = 45) {
+      confetti({
+        particleCount: amount,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#dc2626', '#16a34a', '#fbbf24', '#ffffff']
+      });
     }
 
-    function endHold() {
-      if (progress < 100) {
-        clearInterval(holdInterval);
-        progress = 0;
-        progressFill.style.width = "0%";
-        holdBtn.textContent = "MANTENÉ PRESIONADO PARA ABRIR";
+    window.addEventListener("load", () => {
+      fireChristmasConfetti(65);
+    });
+
+    // --- ETAPA 1: ABRIR REGALO EN 3 TOQUES ---
+    let giftTaps = 0;
+
+    function tapGift() {
+      ensureMusicPlaying();
+      giftTaps++;
+      const box = document.getElementById("gift-box");
+      const counter = document.getElementById("tap-counter-text");
+
+      if (navigator.vibrate) navigator.vibrate(80);
+      fireChristmasConfetti(30);
+
+      if (giftTaps === 1) {
+        box.classList.add("gift-tap-1");
+        counter.textContent = "¡Se está abriendo! Tocá una vez más (1 / 3)";
+      } else if (giftTaps === 2) {
+        box.classList.remove("gift-tap-1");
+        box.classList.add("gift-tap-2");
+        counter.textContent = "¡Ya casi! Un toque más para abrirlo (2 / 3)";
+      } else if (giftTaps >= 3) {
+        box.classList.add("gift-open-burst");
+        fireChristmasConfetti(100);
+        setTimeout(() => {
+          document.getElementById("box-area").style.display = "none";
+          document.getElementById("growing-welcome").style.display = "block";
+        }, 550);
       }
     }
 
-    holdBtn.addEventListener("mousedown", startHold);
-    holdBtn.addEventListener("touchstart", startHold);
-    holdBtn.addEventListener("mouseup", endHold);
-    holdBtn.addEventListener("mouseleave", endHold);
-    holdBtn.addEventListener("touchend", endHold);
-
-    // --- 3. NAVEGACIÓN ENTRE ETAPAS ---
-    function goToStage(stageNum) {
+    function goToStage(num) {
+      ensureMusicPlaying();
       document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
-      document.getElementById(`stage-${stageNum}`).classList.add("active");
-
-      if (stageNum === 3) renderPhoto();
-      if (stageNum === 5) initScratchCard();
+      document.getElementById(`stage-${num}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // --- 4. GALERÍA POLAROID ---
-    let currentPhoto = 0;
+    // --- ETAPA 2: CANDADO MANTENIDO + MEDIAS ---
+    const lockCircle = document.getElementById("lock-circle");
+    const lockProgress = document.getElementById("lock-progress");
+    let holdTimer;
+    let progress = 0;
+    let lockOpened = false;
 
-    function renderPhoto() {
-      const item = REGALO_CONFIG.fotos[currentPhoto];
-      document.getElementById("gallery-img").src = item.url;
-      document.getElementById("gallery-caption").textContent = item.texto;
-      document.getElementById("photo-counter").textContent = 
-        `${currentPhoto + 1} / ${REGALO_CONFIG.fotos.length}`;
+    function startLockHold(e) {
+      e.preventDefault();
+      if (lockOpened) return;
+      ensureMusicPlaying();
+      holdTimer = setInterval(() => {
+        progress += 4;
+        lockProgress.style.width = progress + "%";
+        if (progress >= 100) {
+          clearInterval(holdTimer);
+          lockOpened = true;
+          lockCircle.textContent = "🔓";
+          if (navigator.vibrate) navigator.vibrate([120, 60, 200]);
+          fireChristmasConfetti(80);
+          setTimeout(() => {
+            document.getElementById("lock-area").style.display = "none";
+            document.getElementById("socks-reveal").style.display = "block";
+          }, 350);
+        }
+      }, 45);
     }
 
-    function nextPhoto() {
-      currentPhoto = (currentPhoto + 1) % REGALO_CONFIG.fotos.length;
-      renderPhoto();
+    function stopLockHold() {
+      if (!lockOpened) {
+        clearInterval(holdTimer);
+        progress = 0;
+        lockProgress.style.width = "0%";
+      }
     }
 
-    function prevPhoto() {
-      currentPhoto = (currentPhoto - 1 + REGALO_CONFIG.fotos.length) % REGALO_CONFIG.fotos.length;
-      renderPhoto();
+    lockCircle.addEventListener("mousedown", startLockHold);
+    lockCircle.addEventListener("touchstart", startLockHold);
+    window.addEventListener("mouseup", stopLockHold);
+    window.addEventListener("touchend", stopLockHold);
+
+    // --- ETAPA 4: DESLIZAR / REVELAR HERMANO ---
+    let touchStartY = 0;
+    const stage4 = document.getElementById("stage-4");
+
+    stage4.addEventListener("touchstart", e => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    stage4.addEventListener("touchend", e => {
+      const touchEndY = e.changedTouches[0].clientY;
+      if (touchStartY - touchEndY > 40) {
+        revealBrother();
+      }
+    }, { passive: true });
+
+    function revealBrother() {
+      document.getElementById("suspense-view").style.display = "none";
+      document.getElementById("brother-view").style.display = "block";
+      fireChristmasConfetti(40);
     }
 
-    // --- 5. RASPADITA DIGITAL + CONFETI ---
-    let scratchCompleted = false;
+    // --- ETAPA 5: BOTÓN NO EXPLOTA + RASPADITA ---
+    function explodeNoButton() {
+      const btnNo = document.getElementById("btn-no");
+      const rect = btnNo.getBoundingClientRect();
+      const x = (rect.left + rect.width / 2) / window.innerWidth;
+      const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+      if (navigator.vibrate) navigator.vibrate([100, 40, 150]);
+      btnNo.classList.add("btn-exploded");
+
+      confetti({
+        particleCount: 70,
+        spread: 90,
+        origin: { x, y },
+        colors: ['#fbbf24', '#ef4444', '#ffffff']
+      });
+
+      document.getElementById("no-feedback").textContent =
+        "💥 ¡Ups! El botón NO explotó. Solo queda aceptar la misión 😉";
+    }
+
+    function acceptMission() {
+      fireChristmasConfetti(70);
+      document.getElementById("mission-question").style.display = "none";
+      document.getElementById("scratch-section").style.display = "block";
+      initScratchCard();
+    }
+
+    let scratchDone = false;
 
     function initScratchCard() {
       const canvas = document.getElementById("scratch-canvas");
@@ -650,99 +766,64 @@
       canvas.width = wrapper.offsetWidth;
       canvas.height = wrapper.offsetHeight;
 
-      // Capa dorada metálica
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, "#b45309");
-      grad.addColorStop(0.5, "#fbbf24");
+      grad.addColorStop(0.5, "#fde047");
       grad.addColorStop(1, "#d97706");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Texto sobre la raspadita
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 18px Orbitron, sans-serif";
+      ctx.fillStyle = "#450a0a";
+      ctx.font = "bold 17px Fredoka, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("✨ RASPÁ ACÁ ✨", canvas.width / 2, canvas.height / 2 + 6);
+      ctx.fillText("✨ RASPÁ ACÁ CON EL DEDO ✨", canvas.width / 2, canvas.height / 2 + 6);
 
-      let isDrawing = false;
+      let drawing = false;
 
-      function getCoords(e) {
+      function getPos(e) {
         const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: clientX - rect.left,
-          y: clientY - rect.top
-        };
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
       }
 
       function scratch(e) {
-        if (!isDrawing) return;
+        if (!drawing) return;
         e.preventDefault();
-        const { x, y } = getCoords(e);
+        const { x, y } = getPos(e);
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
         ctx.arc(x, y, 26, 0, Math.PI * 2);
         ctx.fill();
-        checkScratchPercentage(ctx, canvas);
+        checkPercent(ctx, canvas);
       }
 
-      canvas.addEventListener("mousedown", () => isDrawing = true);
-      canvas.addEventListener("touchstart", () => isDrawing = true);
-      window.addEventListener("mouseup", () => isDrawing = false);
-      window.addEventListener("touchend", () => isDrawing = false);
+      canvas.addEventListener("mousedown", () => drawing = true);
+      canvas.addEventListener("touchstart", () => drawing = true);
+      window.addEventListener("mouseup", () => drawing = false);
+      window.addEventListener("touchend", () => drawing = false);
       canvas.addEventListener("mousemove", scratch);
       canvas.addEventListener("touchmove", scratch);
     }
 
-    function checkScratchPercentage(ctx, canvas) {
-      if (scratchCompleted) return;
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels = imageData.data;
-      let transparent = 0;
-
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] === 0) transparent++;
+    function checkPercent(ctx, canvas) {
+      if (scratchDone) return;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] === 0) clear++;
       }
-
-      const percent = (transparent / (pixels.length / 4)) * 100;
-      if (percent > 52) {
-        scratchCompleted = true;
-        canvas.style.transition = "opacity 0.6s ease";
+      if ((clear / (data.length / 4)) * 100 > 50) {
+        scratchDone = true;
+        canvas.style.transition = "opacity 0.6s";
         canvas.style.opacity = "0";
         setTimeout(() => canvas.style.display = "none", 600);
-
-        // Mostrar pista final y lanzar confeti
-        document.getElementById("final-clue").style.display = "block";
-        if (navigator.vibrate) navigator.vibrate([150, 80, 150, 80, 300]);
-        launchCelebration();
+        if (navigator.vibrate) navigator.vibrate([150, 80, 250]);
+        fireChristmasConfetti(120);
       }
     }
 
-    function launchCelebration() {
-      const duration = 3500;
-      const end = Date.now() + duration;
-
-      (function frame() {
-        confetti({
-          particleCount: 6,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#00d2ff', '#fbbf24', '#ffffff']
-        });
-        confetti({
-          particleCount: 6,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#00d2ff', '#fbbf24', '#ffffff']
-        });
-        if (Date.now() < end) requestAnimationFrame(frame);
-      }());
-    }
-
-    // --- 6. EFECTO DE NIEVE SUAVE EN EL FONDO ---
+    // --- NIEVE NAVIDEÑA EN EL FONDO ---
     const snowCanvas = document.getElementById("snow-canvas");
     const sCtx = snowCanvas.getContext("2d");
     let flakes = [];
@@ -754,18 +835,18 @@
     window.addEventListener("resize", resizeSnow);
     resizeSnow();
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 50; i++) {
       flakes.push({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.5 + 1,
+        r: Math.random() * 3 + 1,
         d: Math.random() * 1 + 0.4
       });
     }
 
     function drawSnow() {
       sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      sCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
+      sCtx.fillStyle = "rgba(255, 255, 255, 0.55)";
       sCtx.beginPath();
       for (let f of flakes) {
         sCtx.moveTo(f.x, f.y);
