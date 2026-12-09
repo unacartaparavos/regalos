@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Diego — ¡Feliz Cumpleaños! 🎂✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-top: #fffdf7;
+      --bg-mid: #fbf4e4;
+      --bg-bottom: #edd39a;
+      --gold-main: #c59b27;
+      --gold-dark: #8e6b13;
+      --rose-festive: #be123c;
+      --ink-dark: #1f1a14;
+      --parchment-light: #fcf6e8;
+      --parchment-mid: #f3e4c3;
+      --parchment-edge: #d8be8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      color: var(--ink-dark);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* ================= DESTELLOS FLOTANTES DE FONDO ================= */
+    #party-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-spark {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatSparkle var(--dur, 11s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      25% { opacity: 0.7; }
+      75% { opacity: 0.5; }
+      100% { transform: translateY(-108vh) scale(1.1); opacity: 0; }
+    }
+
+    /* ================= TARJETA PRINCIPAL ================= */
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(197, 155, 39, 0.45);
+      border-radius: 30px;
+      padding: 28px 20px;
+      box-shadow: 0 20px 50px rgba(142, 107, 19, 0.18), inset 0 0 25px rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .stage { display: none; }
+    .stage.active {
+      display: block;
+      animation: softAppear 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes softAppear {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+
+    /* ================= ETAPA 1: PALABRA POR PALABRA + TORTA ================= */
+    .for-recipient {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .word-by-word-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      color: var(--rose-festive);
+      line-height: 1.22;
+      min-height: 62px;
+      margin-bottom: 10px;
+    }
+
+    .word-by-word-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: wordFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      margin: 0 4px;
+    }
+
+    @keyframes wordFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cake-wrapper {
+      position: relative;
+      width: 210px;
+      height: 195px;
+      margin: 8px auto 10px auto;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cake-wrapper:active { transform: scale(0.93); }
+
+    .candle-flame {
+      opacity: 0;
+      transform: scale(0.1);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .candle-flame.lit {
+      opacity: 1;
+      transform: scale(1);
+      animation: flickerFlame 0.85s ease-in-out infinite alternate;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.12, 0.94) rotate(3deg); }
+    }
+
+    .from-sender {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #6b5323;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tap-badge {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.14);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-dark);
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ================= FOTOS CON BORDES ESFUMADOS ================= */
+    .soft-photos-section {
+      display: none;
+      margin-top: 16px;
+      animation: softAppear 0.9s ease forwards;
+    }
+
+    .soft-photo-card {
+      margin-bottom: 20px;
+      animation: photoBloom 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes photoBloom {
+      from { opacity: 0; transform: scale(0.88) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .feathered-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 245px;
+      margin: 0 auto;
+      border-radius: 26px;
+      overflow: hidden;
+      /* Efecto de bordes suavemente borrados / esfumados */
+      -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 58%, transparent 100%);
+    }
+
+    .feathered-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .soft-photo-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: #5c4310;
+      margin-top: 4px;
+    }
+
+    /* ================= ETAPA 2: CASETE GIRANDO + YOUTUBE ================= */
+    .cassette-box {
+      background: linear-gradient(145deg, #2b241d, #1c1712);
+      border: 2px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 16px 14px 12px 14px;
+      margin: 12px auto 16px auto;
+      max-width: 320px;
+      box-shadow: 0 12px 26px rgba(31, 26, 20, 0.25);
+      color: #fdf8ee;
+    }
+
+    .cassette-label-strip {
+      background: linear-gradient(90deg, #f7e6bd, #fff9eb, #f7e6bd);
+      color: #3b2d14;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      border-bottom: 3px solid var(--rose-festive);
+    }
+
+    .cassette-label-strip span {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.55rem;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .cassette-reels-window {
+      background: #14110e;
+      border: 1.5px solid #6e5620;
+      border-radius: 30px;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 12px;
+    }
+
+    .cassette-reel {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px dashed #f3d27a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinReel 3.2s linear infinite;
+    }
+
+    .cassette-reel::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #c59b27;
+    }
+
+    .cassette-tape-bridge {
+      flex: 1;
+      height: 12px;
+      margin: 0 10px;
+      background: repeating-linear-gradient(90deg, #4a3520 0px, #4a3520 6px, #2b1e12 6px, #2b1e12 12px);
+      border-radius: 4px;
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .youtube-embed-card {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 10px 24px rgba(142, 107, 19, 0.2);
+      background: #000;
+      margin-bottom: 8px;
+    }
+
+    .youtube-embed-card iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ================= ETAPA 3: SOBRE ANTIGUO + CARTA + FLOR ================= */
+    .antique-envelope-wrap {
+      margin: 16px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .antique-envelope {
+      position: relative;
+      width: 245px;
+      height: 152px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, var(--parchment-light), var(--parchment-mid));
+      border: 1.5px solid var(--parchment-edge);
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(120, 88, 28, 0.22);
+      perspective: 900px;
+      transition: transform 0.35s ease;
+    }
+
+    .antique-envelope:hover { transform: translateY(-3px); }
+
+    .envelope-parchment-sheet {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 125px;
+      background: #fffdf7;
+      border: 1px solid #e2cfa4;
+      border-radius: 6px;
+      padding: 14px 10px;
+      z-index: 2;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+      display: flex;
+      justify-content: center;
+    }
+
+    .envelope-parchment-sheet span {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-dark);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 9px;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 122px solid #efe0be;
+      border-right: 122px solid #e9d7af;
+      border-top: 78px solid transparent;
+      border-bottom: 74px solid #f4e6c8;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 121px solid transparent;
+      border-right: 121px solid transparent;
+      border-top: 86px solid #e6d1a5;
+      transform-origin: top center;
+      z-index: 4;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), z-index 0s linear 0.55s;
+    }
+
+    .antique-wax-seal {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #f5d77f, #b8860b 75%, #7c5806 100%);
+      border: 2px solid #f7e3a1;
+      box-shadow: 0 4px 10px rgba(92, 63, 8, 0.42);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffaf0;
+      font-size: 1.05rem;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .antique-envelope.opening .antique-wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+    }
+
+    .antique-envelope.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .antique-envelope.opening .envelope-parchment-sheet {
+      transform: translateY(-54px);
+    }
+
+    .envelope-caption {
+      margin-top: 10px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .opened-letter-area {
+      display: none;
+      animation: softAppear 0.85s ease forwards;
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, #fffdf8 0%, #fcf5e5 100%);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-top: 5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: left;
+      line-height: 1.7;
+      font-size: 0.93rem;
+      color: #2c241b;
+      box-shadow: 0 10px 25px rgba(120, 88, 28, 0.08);
+      margin-bottom: 18px;
+    }
+
+    /* FLOR INTERACTIVA */
+    .flower-wish-section {
+      margin: 14px 0 8px 0;
+      padding: 18px 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(253, 245, 228, 0.95));
+      border: 1px dashed rgba(197, 155, 39, 0.55);
+      border-radius: 20px;
+    }
+
+    .italic-bridge-phrase {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #7c5806;
+      margin-bottom: 10px;
+    }
+
+    .flower-trigger-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .flower-svg {
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 6px 14px rgba(197, 155, 39, 0.3));
+      animation: gentleFlowerPulse 2.6s ease-in-out infinite;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes gentleFlowerPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(5deg); }
+    }
+
+    .flower-svg.blooming {
+      animation: none;
+      transform: scale(1.25) rotate(36deg);
+    }
+
+    .flower-tap-hint {
+      font-size: 0.76rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      background: rgba(197, 155, 39, 0.14);
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .flower-secret-reveal {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 12px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid rgba(197, 155, 39, 0.4);
+      box-shadow: 0 8px 20px rgba(142, 107, 19, 0.12);
+      animation: softAppear 0.85s ease forwards;
+    }
+
+    /* BOTONES */
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: transform 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.35);
+    }
+
+    /* ================= ETAPA 4: COPAS BRINDANDO ================= */
+    .champagne-stage {
+      position: relative;
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 16px 0;
+    }
+
+    .glass-left, .glass-right {
+      font-size: 4.2rem;
+      display: inline-block;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .glass-left { transform: translateX(-35px) rotate(-18deg); }
+    .glass-right { transform: translateX(35px) rotate(18deg) scaleX(-1); }
+
+    .champagne-stage.clink .glass-left { transform: translateX(-4px) rotate(12deg); }
+    .champagne-stage.clink .glass-right { transform: translateX(4px) rotate(-12deg) scaleX(-1); }
+
+    .sparkle-clink {
+      position: absolute;
+      top: 18px;
+      font-size: 2rem;
+      opacity: 0;
+      transform: scale(0.3);
+      transition: all 0.5s ease 0.45s;
+    }
+
+    .champagne-stage.clink .sparkle-clink {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .deep-emerge-msg {
+      opacity: 0;
+      transform: scale(0.55) translateY(25px);
+      animation: emergeFromDepth 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+
+    @keyframes emergeFromDepth {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="party-bg"></div>
+
+  <div class="container">
+
+    <!-- ================= ETAPA 1: PARA DIEGO + PALABRA POR PALABRA + TORTA + FOTOS ESFUMADAS ================= -->
+    <div id="stage-1" class="stage active">
+      <p class="for-recipient" id="para-quien">PARA DIEGO</p>
+      <h1 class="word-by-word-title" id="animated-phrase"></h1>
+
+      <div id="cake-interactive-area">
+        <div class="cake-wrapper" onclick="lightNextCandle()">
+          <svg viewBox="0 0 210 195" width="210" height="195">
+            <!-- Plato -->
+            <ellipse cx="105" cy="174" rx="84" ry="12" fill="#e5c158" stroke="#b8860b" stroke-width="2" />
+            <!-- Base torta -->
+            <rect x="38" y="120" width="134" height="50" rx="12" fill="#fdf2f8" stroke="#be123c" stroke-width="2.2" />
+            <!-- Piso superior -->
+            <rect x="56" y="78" width="98" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+            <!-- Glaseado -->
+            <path d="M56,86 Q68,100 80,86 T105,86 T130,86 T154,86 L154,80 Q154,76 148,76 L62,76 Q56,76 56,80 Z" fill="#ffffff" />
+
+            <!-- Vela 1 (Izquierda) -->
+            <rect x="74" y="46" width="9" height="30" rx="2.5" fill="#f43f5e" />
+            <g class="candle-flame" id="flame-1" style="transform-origin: 78.5px 44px;">
+              <path d="M78.5,22 C84,31 85,39 78.5,43 C72,39 73,31 78.5,22 Z" fill="#f97316" />
+              <path d="M78.5,28 C81,34 81,39 78.5,41 C76,39 76,34 78.5,28 Z" fill="#fde047" />
+            </g>
+
+            <!-- Vela 2 (Centro) -->
+            <rect x="100.5" y="42" width="9" height="34" rx="2.5" fill="#eab308" />
+            <g class="candle-flame" id="flame-2" style="transform-origin: 105px 40px;">
+              <path d="M105,18 C110.5,27 111.5,35 105,39 C98.5,35 99.5,27 105,18 Z" fill="#f97316" />
+              <path d="M105,24 C107.5,30 107.5,35 105,37 C102.5,35 102.5,30 105,24 Z" fill="#fde047" />
+            </g>
+
+            <!-- Vela 3 (Derecha) -->
+            <rect x="127" y="46" width="9" height="30" rx="2.5" fill="#3b82f6" />
+            <g class="candle-flame" id="flame-3" style="transform-origin: 131.5px 44px;">
+              <path d="M131.5,22 C137,31 138,39 131.5,43 C125,39 126,31 131.5,22 Z" fill="#f97316" />
+              <path d="M131.5,28 C134,34 134,39 131.5,41 C129,39 129,34 131.5,28 Z" fill="#fde047" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="from-sender" id="de-parte-de">De parte de Nadia</p>
+        <span class="tap-badge" id="candle-badge">Tocá la torta para encender las velas (0 / 3)</span>
+      </div>
+
+      <!-- Fotos con bordes esfumados que aparecen al prender todas las velas -->
+      <div class="soft-photos-section" id="soft-photos-section">
+        <div id="feathered-photos-list"></div>
+        <button class="btn btn-gold" onclick="goToStage(2)">
+          ESCUCHAR NUESTRA CANCIÓN 🎶
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= ETAPA 2: CASETE GIRANDO + VIDEO DE YOUTUBE ================= -->
+    <div id="stage-2" class="stage">
+      <p style="font-size: 0.78rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
+        ✨ UN TEMA ESPECIAL ✨
+      </p>
+
+      <div class="cassette-box">
+        <div class="cassette-label-strip">
+          <span>Nuestra canción</span>
+        </div>
+        <div class="cassette-reels-window">
+          <div class="cassette-reel"></div>
+          <div class="cassette-tape-bridge"></div>
+          <div class="cassette-reel"></div>
+        </div>
+      </div>
+
+      <div class="youtube-embed-card">
+        <iframe
+          id="youtube-player"
+          src="https://www.youtube.com/embed/SyuRxUKDJjI?rel=0"
+          title="Nuestra canción"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p style="font-size: 0.8rem; color: #6b5a3e; margin-top: 6px;">
+        Dale Play al video y seguí leyendo mientras suena la música 🎵
+      </p>
+
+      <button class="btn btn-gold" onclick="goToStage(3)">
+        CONTINUAR A TU SORPRESA 💌
+      </button>
+    </div>
+
+    <!-- ================= ETAPA 3: SOBRE ANTIGUO + CARTA + FLOR ================= -->
+    <div id="stage-3" class="stage">
+      <div class="antique-envelope-wrap" id="envelope-trigger-wrap" onclick="openAntiqueEnvelopeSlowly()">
+        <div class="antique-envelope" id="antique-envelope">
+          <div class="envelope-parchment-sheet">
+            <span>Para Diego...</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="antique-wax-seal">❤</div>
+        </div>
+        <p class="envelope-caption" id="envelope-caption">Tocá el sello de la carta para abrirla ✨</p>
+      </div>
+
+      <div class="opened-letter-area" id="opened-letter-area">
+        <div class="letter-paper" id="letter-text"></div>
+
+        <div class="flower-wish-section">
+          <p class="italic-bridge-phrase" id="frase-flor">“Pero lo más lindo de este día es...”</p>
+
+          <button type="button" class="flower-trigger-btn" onclick="bloomBirthdayFlower()">
+            <svg class="flower-svg" id="flower-svg" viewBox="0 0 100 100">
+              <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#f9c6d0" stroke="#d4af37" stroke-width="1.2" transform="rotate(0)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#fbd5dc" stroke="#d4af37" stroke-width="1.2" transform="rotate(45)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#f9c6d0" stroke="#d4af37" stroke-width="1.2" transform="rotate(90)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#fbd5dc" stroke="#d4af37" stroke-width="1.2" transform="rotate(135)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#f9c6d0" stroke="#d4af37" stroke-width="1.2" transform="rotate(180)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#fbd5dc" stroke="#d4af37" stroke-width="1.2" transform="rotate(225)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#f9c6d0" stroke="#d4af37" stroke-width="1.2" transform="rotate(270)" />
+                <ellipse cx="0" cy="-24" rx="12" ry="20" fill="#fbd5dc" stroke="#d4af37" stroke-width="1.2" transform="rotate(315)" />
+                <circle cx="0" cy="0" r="11" fill="#eab308" stroke="#b8860b" stroke-width="1.5" />
+                <circle cx="-3" cy="-3" r="2.5" fill="#fef08a" />
+              </g>
+            </svg>
+            <span class="flower-tap-hint" id="flower-hint">Tocá la flor 🌸</span>
+          </button>
+
+          <div class="flower-secret-reveal" id="flower-secret-reveal">
+            <p class="font-serif" id="mensaje-flor-secreto" style="font-style: italic; font-size: 1.05rem; color: #5c4310; line-height: 1.55;"></p>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" onclick="goToStage(4)">
+          CERRAR CARTA Y BRINDAR 🥂
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= ETAPA 4: COPAS DE CHAMPAGNE BRINDANDO ================= -->
+    <div id="stage-4" class="stage">
+      <div class="champagne-stage" id="champagne-stage">
+        <span class="glass-left">🥂</span>
+        <span class="sparkle-clink">✨🥂✨</span>
+        <span class="glass-right">🥂</span>
+      </div>
+
+      <div class="deep-emerge-msg">
+        <h2 class="font-script" id="mensaje-cierre" style="font-size: 2.85rem; color: var(--rose-festive); line-height: 1.2; margin-bottom: 10px;"></h2>
+        <p style="font-size: 0.92rem; color: #5c4310;" id="submensaje-cierre"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       ⚙️ CONFIGURACIÓN EDITABLE DE ESTA MUESTRA (CUMPLEAÑOS)
+    ===================================================================== */
+    const CUMPLE_DIEGO_CONFIG = {
+      paraQuien: "Para Diego",
+      fraseInicio: "Hoy es el día de mi persona favorita",
+      deParteDe: "De parte de Nadia",
+
+      // ID del video de YouTube (https://youtu.be/SyuRxUKDJjI)
+      youtubeVideoId: "SyuRxUKDJjI",
+
+      // Reutiliza las 3 fotos de la carpeta amor/ con bordes esfumados
+      fotosEsfumadas: [
+        { url: "../amor/fotodyn1.jpg", texto: "Cada recuerdo juntos es un regalo ✨" },
+        { url: "../amor/fotodyn2.jpg", texto: "Por todas las sonrisas compartidas ❤️" },
+        { url: "../amor/fotodyn11.jpg", texto: "Que seas inmensamente feliz hoy y siempre 🎂" }
+      ],
+
+      mensajeCarta: `<strong>¡Feliz cumpleaños, Diego!</strong><br><br>
+                     Hoy celebro tu vida, tu forma de ser y cada momento que compartimos. Ojalá este nuevo año te regale salud, alegría y todos los sueños que tenés por delante.<br><br>
+                     <strong>Con todo mi cariño, Nadia. ❤️</strong>`,
+
+      fraseAntesFlor: "“Pero lo más lindo de este día es...”",
+      mensajeAlAbrirFlor: "Poder celebrar un año más de tu vida a tu lado, compartiendo cada paso y brindando por todo lo hermoso que está por venir. ✨❤️",
+
+      mensajeCierre: "¡Feliz Cumpleaños Diego!",
+      submensajeCierre: "Brindamos por vos, por tu felicidad y por muchos años más juntos. 🥂"
+    };
+
+    /* =====================================================================
+       🚀 INICIALIZACIÓN Y ANIMACIONES
+    ===================================================================== */
+    document.getElementById("para-quien").textContent = CUMPLE_DIEGO_CONFIG.paraQuien;
+    document.getElementById("de-parte-de").textContent = CUMPLE_DIEGO_CONFIG.deParteDe;
+    document.getElementById("letter-text").innerHTML = CUMPLE_DIEGO_CONFIG.mensajeCarta;
+    document.getElementById("frase-flor").textContent = CUMPLE_DIEGO_CONFIG.fraseAntesFlor;
+    document.getElementById("mensaje-flor-secreto").textContent = CUMPLE_DIEGO_CONFIG.mensajeAlAbrirFlor;
+    document.getElementById("mensaje-cierre").textContent = CUMPLE_DIEGO_CONFIG.mensajeCierre;
+    document.getElementById("submensaje-cierre").textContent = CUMPLE_DIEGO_CONFIG.submensajeCierre;
+
+    // Animar palabra por palabra la frase inicial
+    const phraseEl = document.getElementById("animated-phrase");
+    const words = CUMPLE_DIEGO_CONFIG.fraseInicio.split(" ");
+    words.forEach((word, index) => {
+      const span = document.createElement("span");
+      span.textContent = word;
+      span.style.animationDelay = `${index * 0.35}s`;
+      phraseEl.appendChild(span);
+    });
+
+    // Destellos flotantes de fondo
+    const bgEl = document.getElementById("party-bg");
+    const sparks = ["✨", "💛", "🎉", "⭐"];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement("div");
+      s.className = "floating-spark";
+      s.textContent = sparks[i % sparks.length];
+      s.style.left = Math.random() * 92 + "%";
+      s.style.setProperty("--dur", (Math.random() * 5 + 9) + "s");
+      s.style.setProperty("--delay", (Math.random() * 7) + "s");
+      bgEl.appendChild(s);
+    }
+
+    // Encendido de las 3 velas de la torta
+    let litCandles = 0;
+    function lightNextCandle() {
+      if (litCandles >= 3) return;
+      litCandles++;
+
+      document.getElementById(`flame-${litCandles}`).classList.add("lit");
+      const badge = document.getElementById("candle-badge");
+      if (navigator.vibrate) navigator.vibrate(65);
+
+      if (litCandles < 3) {
+        badge.textContent = `Encendiendo velitas... (${litCandles} / 3)`;
+      } else {
+        badge.textContent = "¡Todas las velas encendidas! 🎉";
+        if (navigator.vibrate) navigator.vibrate([120, 60, 200]);
+
+        if (typeof confetti === "function") {
+          const colors = ['#be123c', '#d4af37', '#fde047', '#3b82f6', '#ffffff'];
+          confetti({ particleCount: 75, angle: 60, spread: 65, origin: { x: 0, y: 0.65 }, colors });
+          confetti({ particleCount: 75, angle: 120, spread: 65, origin: { x: 1, y: 0.65 }, colors });
+        }
+
+        setTimeout(() => {
+          document.getElementById("cake-interactive-area").style.display = "none";
+          revealFeatheredPhotos();
+        }, 700);
+      }
+    }
+
+    function revealFeatheredPhotos() {
+      const section = document.getElementById("soft-photos-section");
+      const list = document.getElementById("feathered-photos-list");
+      section.style.display = "block";
+
+      CUMPLE_DIEGO_CONFIG.fotosEsfumadas.forEach((foto, idx) => {
+        setTimeout(() => {
+          const card = document.createElement("div");
+          card.className = "soft-photo-card";
+          card.innerHTML = `
+            <div class="feathered-photo-frame">
+              <img src="${foto.url}" alt="Recuerdo ${idx + 1}">
+            </div>
+            <p class="soft-photo-caption">${foto.texto}</p>
+          `;
+          list.appendChild(card);
+        }, idx * 450);
+      });
+    }
+
+    function goToStage(num) {
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById(`stage-${num}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (num === 4) triggerChampagneToast();
+    }
+
+    // Sobre antiguo que se abre lentamente
+    let envelopeOpened = false;
+    function openAntiqueEnvelopeSlowly() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      document.getElementById("antique-envelope").classList.add("opening");
+      document.getElementById("envelope-caption").textContent = "Abriendo tu carta...";
+      if (navigator.vibrate) navigator.vibrate(50);
+
+      setTimeout(() => {
+        document.getElementById("envelope-trigger-wrap").style.display = "none";
+        document.getElementById("opened-letter-area").style.display = "block";
+      }, 1550);
+    }
+
+    // Flor interactiva
+    let flowerBloomed = false;
+    function bloomBirthdayFlower() {
+      if (flowerBloomed) return;
+      flowerBloomed = true;
+
+      document.getElementById("flower-svg").classList.add("blooming");
+      document.getElementById("flower-hint").textContent = "Para vos ❤️";
+      if (navigator.vibrate) navigator.vibrate([70, 40, 110]);
+
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 50,
+          spread: 65,
+          origin: { y: 0.7 },
+          colors: ['#f9c6d0', '#d4af37', '#be123c', '#ffffff']
+        });
+      }
+
+      setTimeout(() => {
+        const reveal = document.getElementById("flower-secret-reveal");
+        reveal.style.display = "block";
+        reveal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 320);
+    }
+
+    // Brindis final
+    function triggerChampagneToast() {
+      const stage = document.getElementById("champagne-stage");
+      setTimeout(() => {
+        stage.classList.add("clink");
+        if (navigator.vibrate) navigator.vibrate([100, 50, 180]);
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 95,
+            spread: 85,
+            origin: { y: 0.45 },
+            colors: ['#d4af37', '#fde047', '#be123c', '#ffffff']
+          });
+        }
+      }, 250);
+    }
+  </script>
+</body>
+</html>
