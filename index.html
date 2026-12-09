@@ -1,1 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Feliz Navidad Alejito!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
+  <style>
+    :root {
+      --red-dark: #450a0a;
+      --red-main: #991b1b;
+      --red-bright: #dc2626;
+      --gold: #fbbf24;
+      --gold-light: #fef08a;
+      --green-xmas: #15803d;
+      --cream: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--red-bright) 0%, var(--red-main) 45%, var(--red-dark) 100%);
+      color: var(--cream);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(69, 10, 10, 0.85);
+      border: 2px solid rgba(251, 191, 36, 0.6);
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(251, 191, 36, 0.25);
+      text-align: center;
+    }
+
+    .stage {
+      display: none;
+    }
+
+    .stage.active {
+      display: block;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-festive {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* ETAPA 1: CAJA DE REGALO CON TAPA */
+    .gift-stage-wrapper {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gift-3d-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 24px auto 14px auto;
+      cursor: pointer;
+      user-select: none;
+      animation: heartbeatBox 1.4s ease-in-out infinite;
+    }
+
+    @keyframes heartbeatBox {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .gift-glow {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 30px;
+      background: radial-gradient(circle, #fef08a 0%, #fbbf24 50%, transparent 80%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      width: 120px;
+      height: 95px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-radius: 0 0 14px 14px;
+      border: 2px solid #fbbf24;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .gift-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 26px;
+      left: 8px;
+      width: 134px;
+      height: 32px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border: 2px solid #fbbf24;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .open-step-1 .gift-lid {
+      transform: translateY(-16px) rotate(-8deg);
+    }
+    .open-step-1 .gift-glow {
+      opacity: 0.65;
+      transform: translateX(-50%) scale(1.2);
+    }
+
+    .open-step-2 .gift-lid {
+      transform: translateY(-34px) rotate(12deg);
+    }
+    .open-step-2 .gift-glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.6);
+    }
+
+    .open-step-3 .gift-lid {
+      transform: translateY(-110px) rotate(35deg);
+      opacity: 0;
+    }
+    .open-step-3 .gift-glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(2.4);
+    }
+
+    .tap-hint {
+      margin-top: 16px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .growing-msg {
+      display: none;
+      animation: growText 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes growText {
+      0% { opacity: 0; transform: scale(0.3); }
+      65% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ETAPA 2: CANDADO Y MEDIAS */
+    .lock-btn-area {
+      margin: 20px 0;
+    }
+
+    .lock-circle {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px auto;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3.4rem;
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.5);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #fbbf24);
+    }
+
+    .socks-reveal {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px dashed var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+
+    /* BOTONES */
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      user-select: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #450a0a;
+      box-shadow: 0 5px 18px rgba(251, 191, 36, 0.4);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #991b1b, #ef4444);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* ETAPA 3: CARTA Y POLAROIDS */
+    .letter-card {
+      background: #fffbeb;
+      color: #450a0a;
+      padding: 20px 18px;
+      border-radius: 16px;
+      text-align: left;
+      line-height: 1.65;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+      border-top: 6px solid var(--green-xmas);
+      margin-bottom: 18px;
+    }
+
+    .polaroid-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 10px 10px 18px 10px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
+
+    .polaroid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid p {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #7f1d1d;
+    }
+
+    /* ETAPA 4: HERMANO */
+    .suspense-box {
+      padding: 35px 10px;
+    }
+
+    .brother-card {
+      display: none;
+    }
+
+    /* ETAPA 5: SÍ / NO Y RASPADITA */
+    .choice-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @keyframes explodeBtn {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.45) rotate(12deg); background: #fbbf24; }
+      100% { transform: scale(0) rotate(-25deg); opacity: 0; }
+    }
+
+    .btn-exploded {
+      animation: explodeBtn 0.45s ease forwards;
+      pointer-events: none;
+    }
+
+    .scratch-section {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      margin: 14px auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.45);
+      user-select: none;
+    }
+
+    .prize-underneath {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #14532d 0%, #052e16 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
+    }
+
+    .music-pill {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 50;
+      background: rgba(69, 10, 10, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 7px 13px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+  <button id="music-pill" class="music-pill" onclick="toggleMusic()">🔇 Tocar para música</button>
+
+  <audio id="local-audio" src="musica.mp3" loop preload="auto"></audio>
+
+  <div class="container">
+
+    <!-- ETAPA 1 -->
+    <div id="stage-1" class="stage active">
+      <div class="gift-stage-wrapper" id="box-area">
+        <p style="font-size: 0.95rem; color: var(--gold-light); margin-bottom: 6px;">
+          🎄 ¡Llegó algo especial para vos! 🎄
+        </p>
+
+        <div class="gift-3d-container" id="gift-3d" onclick="tapGift()">
+          <div class="gift-glow"></div>
+          <div class="gift-lid">
+            <span class="gift-bow">🎀</span>
+          </div>
+          <div class="gift-base"></div>
+        </div>
+
+        <span class="tap-hint" id="tap-counter-text">Tocá el regalo para levantar la tapa (0 / 3)</span>
+      </div>
+
+      <div class="growing-msg" id="growing-welcome">
+        <h1 class="title-festive" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+          ¡FELIZ NAVIDAD HIJO! 🎅✨
+        </h1>
+        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 20px;">
+          Tu regalo es...
+        </p>
+        <button class="btn btn-gold" onclick="goToStage(2)">
+          DESCUBRIR QUÉ ES 👀
+        </button>
+      </div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div id="stage-2" class="stage">
+      <h2 class="title-festive" style="font-size: 1.35rem; color: var(--gold); margin-bottom: 8px;">
+        🔒 REGALO PROTEGIDO
+      </h2>
+      <p style="font-size: 0.9rem; color: var(--gold-light);">
+        Mantené presionado el candado hasta que se abra por completo:
+      </p>
+
+      <div class="lock-btn-area" id="lock-area">
+        <div class="lock-circle" id="lock-circle">🔒</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="lock-progress"></div>
+        </div>
+      </div>
+
+      <div class="socks-reveal" id="socks-reveal">
+        <div style="font-size: 4rem; margin-bottom: 8px;">🧦</div>
+        <h3 class="title-festive" style="font-size: 1.4rem; color: var(--gold);">
+          ¡UN PAR DE MEDIAS!
+        </h3>
+        <p style="font-size: 0.9rem; margin-top: 6px;">
+          ¡Para que no tengas frío en los pies este invierno! 😂
+        </p>
+        <button class="btn btn-green" onclick="goToStage(3)">
+          ¿QUÉ?! SOLICITAR REVISIÓN 🚨
+        </button>
+      </div>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div id="stage-3" class="stage">
+      <h2 class="title-festive" style="font-size: 1.4rem; color: var(--gold); margin-bottom: 14px;">
+        💌 REVISIÓN APROBADA
+      </h2>
+
+      <div class="letter-card" id="letter-content"></div>
+      <div class="polaroid-grid" id="polaroid-container"></div>
+
+      <button class="btn btn-gold" onclick="goToStage(4)">
+        SEGUIR LEYENDO... ⬇️
+      </button>
+    </div>
+
+    <!-- ETAPA 4 -->
+    <div id="stage-4" class="stage">
+      <div class="suspense-box" id="suspense-view">
+        <h2 class="title-festive" style="font-size: 2.2rem; color: var(--gold); margin-bottom: 14px;">
+          PERO... 🤨
+        </h2>
+        <p style="font-size: 0.95rem; color: var(--gold-light);">
+          Deslizá la pantalla hacia arriba (o tocá abajo) para ver la condición:
+        </p>
+        <button class="btn btn-gold" style="margin-top: 24px;" onclick="revealBrother()">
+          👆 DESLIZAR / VER QUÉ PASA
+        </button>
+      </div>
+
+      <div class="brother-card" id="brother-view">
+        <h2 class="title-festive" style="font-size: 1.5rem; color: var(--gold); margin-bottom: 12px;">
+          ¡NO MOLESTES A TU HERMANO! 😂
+        </h2>
+        <div class="polaroid" style="transform: rotate(0deg); margin-bottom: 16px;">
+          <img id="brother-img" src="" alt="Hermanos" />
+          <p id="brother-caption"></p>
+        </div>
+        <button class="btn btn-green" onclick="goToStage(5)">
+          CONTINUAR A LA ÚLTIMA MISIÓN ➡️
+        </button>
+      </div>
+    </div>
+
+    <!-- ETAPA 5 -->
+    <div id="stage-5" class="stage">
+      <div id="mission-question">
+        <span style="font-size: 3rem;">🎯</span>
+        <h2 class="title-festive" style="font-size: 1.5rem; color: var(--gold); margin: 10px 0;">
+          ¿ACEPTÁS LA ÚLTIMA MISIÓN?
+        </h2>
+        <p style="font-size: 0.9rem; color: var(--gold-light);" id="no-feedback">
+          Elegí con cuidado tu respuesta:
+        </p>
+
+        <div class="choice-buttons">
+          <button class="btn btn-green" onclick="acceptMission()">¡SÍ, ACEPTO! 🚀</button>
+          <button class="btn btn-red" id="btn-no" onclick="explodeNoButton()">NO 😅</button>
+        </div>
+      </div>
+
+      <div class="scratch-section" id="scratch-section">
+        <h2 class="title-festive" style="font-size: 1.35rem; color: var(--gold);">
+          ✨ RASPÁ LA TARJETA DORADA ✨
+        </h2>
+        <p style="font-size: 0.85rem; margin-top: 4px;">
+          Raspá y sabrás dónde está tu regalo:
+        </p>
+
+        <div class="scratch-wrapper">
+          <div class="prize-underneath">
+            <span style="font-size: 2.5rem; margin-bottom: 6px;">🎁📍</span>
+            <h3 class="title-festive" id="final-prize-location" style="color: var(--gold); font-size: 1.15rem;"></h3>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button class="btn btn-gold" id="btn-discovered" style="display: none;" onclick="goToStage(6)">
+          ¿LO DESCUBRISTE? 👀
+        </button>
+      </div>
+    </div>
+
+    <!-- ETAPA 6 -->
+    <div id="stage-6" class="stage">
+      <div style="padding: 25px 10px;">
+        <div style="font-size: 4.5rem; margin-bottom: 14px;">🎄❤️🎅</div>
+        <h1 class="title-festive" style="font-size: 2.1rem; color: var(--gold); line-height: 1.25; margin-bottom: 14px;">
+          ¡TE QUEREMOS HIJO!<br>¡FELIZ NAVIDAD!
+        </h1>
+        <p style="font-size: 1rem; color: var(--gold-light);">
+          Que disfrutes muchísimo tu regalo. ¡Sos nuestro orgullo! ✨
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const NAVIDAD_CONFIG = {
+      carta: `<strong>¡Mentira! 😂</strong><br><br>
+              Lo que ganaste es porque cada vez demostrás ser más independiente, te estás convirtiendo en una buena persona y anduviste muy bien en la escuela.<br><br>
+              <strong>¡Muchas gracias Alejito! Te queremos mucho. ❤️🎄</strong>`,
+      fotosPolaroid: [
+        { url: "foto1.jpeg", texto: "Por tu esfuerzo y todo lo que lograste este año ⭐" },
+        { url: "foto2.jpeg", texto: "Por la gran persona en la que te estás convirtiendo ❤️" },
+        { url: "foto3.jpeg", texto: "¡Estamos súper orgullosos de vos, Alejito! 🎄" }
+      ],
+      fotoHermanos: "hermanos.jpeg",
+      textoHermanos: "¡Trato hecho! Paz navideña con tu hermano 🤝😂",
+      ubicacionRegalo: "¡TU REGALO ESTÁ ESCONDIDO ADENTRO DEL PLACARD DE NUESTRA PIEZA! 🏃‍♂️🎁"
+    };
+
+    document.getElementById("letter-content").innerHTML = NAVIDAD_CONFIG.carta;
+    document.getElementById("brother-img").src = NAVIDAD_CONFIG.fotoHermanos;
+    document.getElementById("brother-caption").textContent = NAVIDAD_CONFIG.textoHermanos;
+    document.getElementById("final-prize-location").textContent = NAVIDAD_CONFIG.ubicacionRegalo;
+
+    const polaroidContainer = document.getElementById("polaroid-container");
+    NAVIDAD_CONFIG.fotosPolaroid.forEach(foto => {
+      const div = document.createElement("div");
+      div.className = "polaroid";
+      div.innerHTML = `<img src="${foto.url}" alt="Recuerdo"><p>${foto.texto}</p>`;
+      polaroidContainer.appendChild(div);
+    });
+
+    const localAudio = document.getElementById("local-audio");
+    let isPlaying = false;
+
+    function ensureMusicPlaying() {
+      const pill = document.getElementById("music-pill");
+      if (isPlaying) return;
+
+      localAudio.volume = 0.9;
+      localAudio.play().then(() => {
+        isPlaying = true;
+        pill.textContent = "🔊 Villancico ON";
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      const pill = document.getElementById("music-pill");
+      if (isPlaying) {
+        localAudio.pause();
+        isPlaying = false;
+        pill.textContent = "🔇 Villancico OFF";
+      } else {
+        localAudio.volume = 0.9;
+        localAudio.play().then(() => {
+          isPlaying = true;
+          pill.textContent = "🔊 Villancico ON";
+        }).catch(() => {});
+      }
+    }
+
+    function fireChristmasConfetti(amount = 45) {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: amount,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#dc2626', '#16a34a', '#fbbf24', '#ffffff']
+        });
+      }
+    }
+
+    window.addEventListener("load", () => {
+      fireChristmasConfetti(65);
+    });
+
+    let giftTaps = 0;
+
+    function tapGift() {
+      ensureMusicPlaying();
+      giftTaps++;
+      const giftBox = document.getElementById("gift-3d");
+      const counter = document.getElementById("tap-counter-text");
+
+      if (navigator.vibrate) navigator.vibrate(80);
+      fireChristmasConfetti(30);
+
+      if (giftTaps === 1) {
+        giftBox.classList.add("open-step-1");
+        counter.textContent = "¡Se levantó un poquito la tapa! Tocá otra vez (1 / 3)";
+      } else if (giftTaps === 2) {
+        giftBox.classList.remove("open-step-1");
+        giftBox.classList.add("open-step-2");
+        counter.textContent = "¡Ya sale luz de adentro! Un toque más (2 / 3)";
+      } else if (giftTaps >= 3) {
+        giftBox.classList.remove("open-step-2");
+        giftBox.classList.add("open-step-3");
+        fireChristmasConfetti(110);
+        setTimeout(() => {
+          document.getElementById("box-area").style.display = "none";
+          document.getElementById("growing-welcome").style.display = "block";
+        }, 650);
+      }
+    }
+
+    function goToStage(num) {
+      ensureMusicPlaying();
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById(`stage-${num}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (num === 6) {
+        fireChristmasConfetti(140);
+      }
+    }
+
+    const lockCircle = document.getElementById("lock-circle");
+    const lockProgress = document.getElementById("lock-progress");
+    let holdTimer;
+    let progress = 0;
+    let lockOpened = false;
+
+    function startLockHold(e) {
+      e.preventDefault();
+      if (lockOpened) return;
+      ensureMusicPlaying();
+      holdTimer = setInterval(() => {
+        progress += 4;
+        lockProgress.style.width = progress + "%";
+        if (progress >= 100) {
+          clearInterval(holdTimer);
+          lockOpened = true;
+          lockCircle.textContent = "🔓";
+          if (navigator.vibrate) navigator.vibrate([120, 60, 200]);
+          fireChristmasConfetti(80);
+          setTimeout(() => {
+            document.getElementById("lock-area").style.display = "none";
+            document.getElementById("socks-reveal").style.display = "block";
+          }, 350);
+        }
+      }, 45);
+    }
+
+    function stopLockHold() {
+      if (!lockOpened) {
+        clearInterval(holdTimer);
+        progress = 0;
+        lockProgress.style.width = "0%";
+      }
+    }
+
+    lockCircle.addEventListener("mousedown", startLockHold);
+    lockCircle.addEventListener("touchstart", startLockHold);
+    window.addEventListener("mouseup", stopLockHold);
+    window.addEventListener("touchend", stopLockHold);
+
+    let touchStartY = 0;
+    const stage4 = document.getElementById("stage-4");
+
+    stage4.addEventListener("touchstart", e => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    stage4.addEventListener("touchend", e => {
+      const touchEndY = e.changedTouches[0].clientY;
+      if (touchStartY - touchEndY > 40) {
+        revealBrother();
+      }
+    }, { passive: true });
+
+    function revealBrother() {
+      document.getElementById("suspense-view").style.display = "none";
+      document.getElementById("brother-view").style.display = "block";
+      fireChristmasConfetti(40);
+    }
+
+    function explodeNoButton() {
+      const btnNo = document.getElementById("btn-no");
+      const rect = btnNo.getBoundingClientRect();
+      const x = (rect.left + rect.width / 2) / window.innerWidth;
+      const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+      if (navigator.vibrate) navigator.vibrate([100, 40, 150]);
+      btnNo.classList.add("btn-exploded");
+
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 70,
+          spread: 90,
+          origin: { x, y },
+          colors: ['#fbbf24', '#ef4444', '#ffffff']
+        });
+      }
+
+      document.getElementById("no-feedback").textContent =
+        "💥 ¡Ups! El botón NO explotó. Solo queda aceptar la misión 😉";
+    }
+
+    function acceptMission() {
+      fireChristmasConfetti(70);
+      document.getElementById("mission-question").style.display = "none";
+      document.getElementById("scratch-section").style.display = "block";
+      initScratchCard();
+    }
+
+    let scratchDone = false;
+
+    function initScratchCard() {
+      const canvas = document.getElementById("scratch-canvas");
+      const ctx = canvas.getContext("2d");
+      const wrapper = canvas.parentElement;
+
+      canvas.width = wrapper.offsetWidth;
+      canvas.height = wrapper.offsetHeight;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#b45309");
+      grad.addColorStop(0.5, "#fde047");
+      grad.addColorStop(1, "#d97706");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#450a0a";
+      ctx.font = "bold 17px Fredoka, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✨ RASPÁ ACÁ CON EL DEDO ✨", canvas.width / 2, canvas.height / 2 + 6);
+
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      function scratch(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        checkPercent(ctx, canvas);
+      }
+
+      canvas.addEventListener("mousedown", () => drawing = true);
+      canvas.addEventListener("touchstart", () => drawing = true);
+      window.addEventListener("mouseup", () => drawing = false);
+      window.addEventListener("touchend", () => drawing = false);
+      canvas.addEventListener("mousemove", scratch);
+      canvas.addEventListener("touchmove", scratch);
+    }
+
+    function checkPercent(ctx, canvas) {
+      if (scratchDone) return;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] === 0) clear++;
+      }
+      if ((clear / (data.length / 4)) * 100 > 45) {
+        scratchDone = true;
+        canvas.style.transition = "opacity 0.6s";
+        canvas.style.opacity = "0";
+        setTimeout(() => {
+          canvas.style.display = "none";
+          document.getElementById("btn-discovered").style.display = "block";
+        }, 600);
+        if (navigator.vibrate) navigator.vibrate([150, 80, 250]);
+        fireChristmasConfetti(120);
+      }
+    }
+
+    const snowCanvas = document.getElementById("snow-canvas");
+    const sCtx = snowCanvas.getContext("2d");
+    let flakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 50; i++) {
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 3 + 1,
+        d: Math.random() * 1 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      sCtx.beginPath();
+      for (let f of flakes) {
+        sCtx.moveTo(f.x, f.y);
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      sCtx.fill();
+      for (let f of flakes) {
+        f.y += f.d;
+        if (f.y > snowCanvas.height) {
+          f.y = 0;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
